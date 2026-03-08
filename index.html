@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Polli</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background: linear-gradient(135deg, #e7bfd0, #dcb7d8, #d2c0ec);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:20px;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    .contenedor{
+      width:100%;
+      max-width:820px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius:30px;
+      padding:40px 28px;
+      text-align:center;
+      box-shadow:0 15px 40px rgba(0,0,0,0.18);
+      position:relative;
+      z-index:2;
+    }
+
+    h1{
+      color:white;
+      font-size:3rem;
+      font-weight:bold;
+      margin-bottom:10px;
+      line-height:1.2;
+    }
+
+    h2{
+      color:white;
+      font-size:1.5rem;
+      font-weight:600;
+      margin-bottom:28px;
+    }
+
+    .foto{
+      width:100%;
+      max-width:330px;
+      display:block;
+      margin:0 auto 30px auto;
+      border-radius:24px;
+      box-shadow:0 12px 30px rgba(0,0,0,0.25);
+      animation: flotar 4s ease-in-out infinite;
+    }
+
+    p{
+      color:white;
+      font-size:1.15rem;
+      line-height:1.8;
+      margin-bottom:22px;
+    }
+
+    .destacado{
+      font-size:1.25rem;
+      font-weight:bold;
+    }
+
+    .boton{
+      border:none;
+      background:white;
+      color:#d05b91;
+      padding:14px 28px;
+      border-radius:999px;
+      font-size:1rem;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,0.15);
+      margin-top:10px;
+    }
+
+    .boton:hover{
+      transform:scale(1.06);
+      background:#fff1f7;
+    }
+
+    .mensaje{
+      max-height:0;
+      overflow:hidden;
+      opacity:0;
+      transition:all 0.7s ease;
+      margin-top:0;
+      padding:0 10px;
+    }
+
+    .mensaje.abierto{
+      max-height:300px;
+      opacity:1;
+      margin-top:24px;
+    }
+
+    .mensaje .cajita{
+      background:rgba(255,255,255,0.16);
+      border:1px solid rgba(255,255,255,0.25);
+      border-radius:22px;
+      padding:22px 18px;
+      color:white;
+      line-height:1.8;
+      font-size:1.08rem;
+      box-shadow:0 8px 20px rgba(0,0,0,0.10);
+    }
+
+    .firma{
+      margin-top:16px;
+      font-style:italic;
+      font-weight:bold;
+    }
+
+    .corazon,
+    .tulipan{
+      position:fixed;
+      pointer-events:none;
+      z-index:1;
+      opacity:0.85;
+    }
+
+    .corazon{
+      color:white;
+      font-size:20px;
+      animation: subir linear forwards;
+    }
+
+    .tulipan{
+      font-size:24px;
+      animation: caer linear forwards;
+    }
+
+    @keyframes subir{
+      0%{
+        transform:translateY(0) scale(0.8);
+        opacity:0;
+      }
+      10%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.3);
+        opacity:0;
+      }
+    }
+
+    @keyframes caer{
+      0%{
+        transform:translateY(-10vh) rotate(0deg);
+        opacity:0;
+      }
+      10%{
+        opacity:1;
+      }
+      100%{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+      }
+    }
+
+    @keyframes flotar{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-6px);
+      }
+    }
+
+    @media (max-width: 768px){
+      .contenedor{
+        padding:30px 18px;
+        border-radius:24px;
+      }
+
+      h1{
+        font-size:2.2rem;
+      }
+
+      h2{
+        font-size:1.2rem;
+      }
+
+      p{
+        font-size:1rem;
+      }
+
+      .destacado{
+        font-size:1.1rem;
+      }
+
+      .foto{
+        max-width:270px;
+      }
+
+      .mensaje .cajita{
+        font-size:1rem;
+      }
+    }
+
+    @media (max-width: 480px){
+      h1{
+        font-size:1.8rem;
+      }
+
+      h2{
+        font-size:1.05rem;
+      }
+
+      .foto{
+        max-width:230px;
+      }
+
+      .boton{
+        width:100%;
+        max-width:260px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Feliz Día de la Mujer Polli 🌷</h1>
+    <h2>Para la mujer más especial</h2>
+
+    <img src="foto_mon.jpg" alt="Polli y yo" class="foto">
+
+    <p>
+      Hoy quiero recordarte lo increíble que eres y lo especial que eres para mí.
+    </p>
+
+    <p class="destacado">
+      Eres una mujer hermosa, fuerte, inteligente y alguien que hace que todo sea más bonito.
+    </p>
+
+    <p>
+      Espero que hoy tengas un día lleno de alegría, amor y muchos momentos lindos.
+    </p>
+
+    <button class="boton" onclick="abrirMensaje()">
+      Abrir mensajito 💌
+    </button>
+
+    <div id="mensaje" class="mensaje">
+      <div class="cajita">
+        Polli, gracias por ser una persona tan especial. Nunca olvides lo mucho que vales y lo bonita que es tu forma de ser. Mereces cosas hermosas, momentos felices y muchísimo amor. Me haces sentir muy afortunado de poder dedicarte algo tan bonito hoy. ❤️
+        <div class="firma">Con cariño, para ti 🌷</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirMensaje(){
+      const mensaje = document.getElementById("mensaje");
+      mensaje.classList.toggle("abierto");
+    }
+
+    function crearCorazon(){
+      const corazon = document.createElement("div");
+      corazon.className = "corazon";
+      corazon.innerHTML = "❤";
+      corazon.style.left = Math.random() * 100 + "vw";
+      corazon.style.bottom = "-30px";
+      corazon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      corazon.style.fontSize = (Math.random() * 12 + 18) + "px";
+      document.body.appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 7000);
+    }
+
+    function crearTulipan(){
+      const tulipan = document.createElement("div");
+      tulipan.className = "tulipan";
+      tulipan.innerHTML = "🌷";
+      tulipan.style.left = Math.random() * 100 + "vw";
+      tulipan.style.top = "-40px";
+      tulipan.style.animationDuration = (Math.random() * 4 + 6) + "s";
+      tulipan.style.fontSize = (Math.random() * 10 + 22) + "px";
+      document.body.appendChild(tulipan);
+
+      setTimeout(() => {
+        tulipan.remove();
+      }, 10000);
+    }
+
+    setInterval(crearCorazon, 700);
+    setInterval(crearTulipan, 1300);
+  </script>
+
+</body>
+</html>
